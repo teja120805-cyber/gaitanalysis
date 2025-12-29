@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Overview - Doctor Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Doctor Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="doctor-patients.html" class="active">Patient Overview</a></li>
+                <li><a href="doctor-appointments.html">Appointment Schedule</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Patient Overview</h1>
+                <div class="search-container">
+                    <input type="text" id="search-patients" placeholder="Search patients...">
+                </div>
+            </header>
+
+            <section class="patients-section">
+                <div class="patients-table-container">
+                    <table class="patients-table">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gait Type</th>
+                                <th>Last Upload</th>
+                                <th>Circumduction Score</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patients-tbody">
+                            <tr class="patient-row" data-patient-id="P001">
+                                <td>P001</td>
+                                <td>John Doe</td>
+                                <td>45</td>
+                                <td>Circumduction Gait</td>
+                                <td>Dec 6, 2025</td>
+                                <td><span class="score good">72</span></td>
+                                <td><span class="status-badge improving">Improving</span></td>
+                                <td><button class="btn-view" onclick="viewPatient('P001')">View Details</button></td>
+                            </tr>
+                            <tr class="patient-row" data-patient-id="P002">
+                                <td>P002</td>
+                                <td>Jane Smith</td>
+                                <td>52</td>
+                                <td>Hemiplegic Gait</td>
+                                <td>Dec 5, 2025</td>
+                                <td><span class="score moderate">65</span></td>
+                                <td><span class="status-badge stable">Stable</span></td>
+                                <td><button class="btn-view" onclick="viewPatient('P002')">View Details</button></td>
+                            </tr>
+                            <tr class="patient-row" data-patient-id="P003">
+                                <td>P003</td>
+                                <td>Robert Johnson</td>
+                                <td>38</td>
+                                <td>Steppage Gait</td>
+                                <td>Dec 3, 2025</td>
+                                <td><span class="score poor">58</span></td>
+                                <td><span class="status-badge attention">Needs Attention</span></td>
+                                <td><button class="btn-view" onclick="viewPatient('P003')">View Details</button></td>
+                            </tr>
+                            <tr class="patient-row" data-patient-id="P004">
+                                <td>P004</td>
+                                <td>Emily Davis</td>
+                                <td>61</td>
+                                <td>Parkinsonian Gait</td>
+                                <td>Dec 7, 2025</td>
+                                <td><span class="score good">78</span></td>
+                                <td><span class="status-badge improving">Improving</span></td>
+                                <td><button class="btn-view" onclick="viewPatient('P004')">View Details</button></td>
+                            </tr>
+                            <tr class="patient-row" data-patient-id="P005">
+                                <td>P005</td>
+                                <td>Michael Brown</td>
+                                <td>47</td>
+                                <td>Ataxic Gait</td>
+                                <td>Nov 30, 2025</td>
+                                <td><span class="score moderate">62</span></td>
+                                <td><span class="status-badge stable">Stable</span></td>
+                                <td><button class="btn-view" onclick="viewPatient('P005')">View Details</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="doctor-patients.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Schedule - Doctor Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Doctor Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="doctor-patients.html">Patient Overview</a></li>
+                <li><a href="doctor-appointments.html" class="active">Appointment Schedule</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Appointment Schedule</h1>
+                <div class="date-filter">
+                    <input type="date" id="filter-date" value="">
+                    <button class="btn-primary" id="today-btn">Today</button>
+                </div>
+            </header>
+
+            <section class="appointments-schedule-section">
+                <div class="schedule-summary">
+                    <div class="summary-card">
+                        <h3>Today's Appointments</h3>
+                        <p class="summary-number">5</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Pending</h3>
+                        <p class="summary-number pending">3</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Completed</h3>
+                        <p class="summary-number completed">2</p>
+                    </div>
+                </div>
+
+                <div class="appointments-timeline">
+                    <h2>Schedule for <span id="selected-date">December 7, 2025</span></h2>
+
+                    <div class="timeline-container">
+                        <!-- Morning -->
+                        <div class="time-block">
+                            <h3 class="time-block-header">Morning</h3>
+
+                            <div class="appointment-item-schedule">
+                                <div class="appointment-time">09:00 AM</div>
+                                <div class="appointment-details">
+                                    <div class="appointment-patient">
+                                        <span class="patient-name">John Doe</span>
+                                        <span class="patient-id">P001</span>
+                                    </div>
+                                    <div class="appointment-reason">Regular checkup and gait assessment</div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-view" onclick="viewPatient('P001')">View
+                                            Patient</button>
+                                        <button class="btn-small btn-complete">Mark Complete</button>
+                                    </div>
+                                </div>
+                                <div class="appointment-status-indicator pending"></div>
+                            </div>
+
+                            <div class="appointment-item-schedule">
+                                <div class="appointment-time">10:00 AM</div>
+                                <div class="appointment-details">
+                                    <div class="appointment-patient">
+                                        <span class="patient-name">Jane Smith</span>
+                                        <span class="patient-id">P002</span>
+                                    </div>
+                                    <div class="appointment-reason">Follow-up on rehabilitation progress</div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-view" onclick="viewPatient('P002')">View
+                                            Patient</button>
+                                        <button class="btn-small btn-complete">Mark Complete</button>
+                                    </div>
+                                </div>
+                                <div class="appointment-status-indicator completed"></div>
+                            </div>
+
+                            <div class="appointment-item-schedule">
+                                <div class="appointment-time">11:30 AM</div>
+                                <div class="appointment-details">
+                                    <div class="appointment-patient">
+                                        <span class="patient-name">Robert Johnson</span>
+                                        <span class="patient-id">P003</span>
+                                    </div>
+                                    <div class="appointment-reason">Discuss new treatment plan</div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-view" onclick="viewPatient('P003')">View
+                                            Patient</button>
+                                        <button class="btn-small btn-complete">Mark Complete</button>
+                                    </div>
+                                </div>
+                                <div class="appointment-status-indicator completed"></div>
+                            </div>
+                        </div>
+
+                        <!-- Afternoon -->
+                        <div class="time-block">
+                            <h3 class="time-block-header">Afternoon</h3>
+
+                            <div class="appointment-item-schedule">
+                                <div class="appointment-time">02:00 PM</div>
+                                <div class="appointment-details">
+                                    <div class="appointment-patient">
+                                        <span class="patient-name">Emily Davis</span>
+                                        <span class="patient-id">P004</span>
+                                    </div>
+                                    <div class="appointment-reason">Initial consultation and assessment</div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-view" onclick="viewPatient('P004')">View
+                                            Patient</button>
+                                        <button class="btn-small btn-complete">Mark Complete</button>
+                                    </div>
+                                </div>
+                                <div class="appointment-status-indicator pending"></div>
+                            </div>
+
+                            <div class="appointment-item-schedule">
+                                <div class="appointment-time">03:30 PM</div>
+                                <div class="appointment-details">
+                                    <div class="appointment-patient">
+                                        <span class="patient-name">Michael Brown</span>
+                                        <span class="patient-id">P005</span>
+                                    </div>
+                                    <div class="appointment-reason">Gait analysis review and recommendations</div>
+                                    <div class="appointment-actions">
+                                        <button class="btn-small btn-view" onclick="viewPatient('P005')">View
+                                            Patient</button>
+                                        <button class="btn-small btn-complete">Mark Complete</button>
+                                    </div>
+                                </div>
+                                <div class="appointment-status-indicator pending"></div>
+                            </div>
+                        </div>
+
+                        <div class="no-appointments" style="display: none;">
+                            <p>No appointments scheduled for this date.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="upcoming-section">
+                    <h2>Upcoming Appointments</h2>
+                    <div class="upcoming-list">
+                        <div class="upcoming-item">
+                            <div class="upcoming-date">Dec 8, 2025</div>
+                            <div class="upcoming-count">4 appointments</div>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-date">Dec 9, 2025</div>
+                            <div class="upcoming-count">6 appointments</div>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-date">Dec 10, 2025</div>
+                            <div class="upcoming-count">3 appointments</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="doctor-appointments.js"></script>
+</body>
+
+</html>

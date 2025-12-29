@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Session - GAP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Patient Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-home.html">Home</a></li>
+                <li><a href="patient-record.html" class="active">Record</a></li>
+                <li><a href="patient-appointment.html">Appointment Booking</a></li>
+                <li><a href="patient-peer-access.html">Peer Access</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Record Gait Session</h1>
+            </header>
+
+            <section class="record-section">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div id="status-indicator" class="status-indicator">Ready</div>
+                </div>
+
+                <div class="controls">
+                    <button id="startBtn" class="btn-primary btn-large">
+                        <span class="icon">📹</span> Start Recording
+                    </button>
+                    <button id="stopBtn" class="btn-danger btn-large" style="display: none;">
+                        <span class="icon">⏹️</span> Stop Recording
+                    </button>
+                </div>
+
+                <div id="results-container" class="results-container" style="display: none;">
+                    <h2>Session Results</h2>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">Hip Abduction:</span>
+                            <span class="result-value" id="result-hip-abd">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Foot Clearance:</span>
+                            <span class="result-value" id="result-foot-clear">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Lateral Deviation:</span>
+                            <span class="result-value" id="result-lat-dev">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Right Knee Angle:</span>
+                            <span class="result-value" id="result-r-knee">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Left Knee Angle:</span>
+                            <span class="result-value" id="result-l-knee">--</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Step Length:</span>
+                            <span class="result-value" id="result-step-length">--</span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="result-label">Circumduction Score:</span>
+                            <span class="result-value large" id="result-circ-score">--</span>
+                        </div>
+                    </div>
+                    <button id="saveBtn" class="btn-success btn-large">Save Results</button>
+                </div>
+
+                <div class="instructions">
+                    <h3>Instructions:</h3>
+                    <ul>
+                        <li>Position yourself in front of the camera with full body visible</li>
+                        <li>Ensure good lighting conditions</li>
+                        <li>Walk naturally in the camera view</li>
+                        <li>The system will automatically analyze your gait</li>
+                        <li>Recording will process using the circumduction analysis algorithm</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="patient-record.js"></script>
+</body>
+
+</html>

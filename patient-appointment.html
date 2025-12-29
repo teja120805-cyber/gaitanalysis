@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - GAP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Patient Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-home.html">Home</a></li>
+                <li><a href="patient-record.html">Record</a></li>
+                <li><a href="patient-appointment.html" class="active">Appointment Booking</a></li>
+                <li><a href="patient-peer-access.html">Peer Access</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Book an Appointment</h1>
+            </header>
+
+            <section class="appointment-section">
+                <div class="appointment-form-container">
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="appointment-date">Select Date</label>
+                            <input type="date" id="appointment-date" name="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointment-time">Select Time</label>
+                            <select id="appointment-time" name="time" required>
+                                <option value="">Choose a time slot</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="09:30">09:30 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="10:30">10:30 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="11:30">11:30 AM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="14:30">02:30 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="15:30">03:30 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="16:30">04:30 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointment-reason">Reason for Appointment</label>
+                            <textarea id="appointment-reason" name="reason" rows="4" required
+                                placeholder="Please describe the reason for your appointment..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">Book Appointment</button>
+                    </form>
+
+                    <div id="appointment-confirmation" class="confirmation-message" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h3>Appointment Booked Successfully!</h3>
+                        <p id="confirmation-details"></p>
+                    </div>
+                </div>
+
+                <div class="my-appointments">
+                    <h2>My Appointments</h2>
+                    <div id="appointments-list" class="appointments-list">
+                        <!-- Appointments will be loaded here -->
+                        <div class="appointment-item">
+                            <div class="appointment-date">Dec 15, 2025 - 10:00 AM</div>
+                            <div class="appointment-reason">Regular checkup and gait assessment</div>
+                            <span class="appointment-status pending">Pending</span>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-date">Dec 10, 2025 - 02:30 PM</div>
+                            <div class="appointment-reason">Follow-up on rehabilitation progress</div>
+                            <span class="appointment-status completed">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="patient-appointment.js"></script>
+</body>
+
+</html>

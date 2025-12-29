@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Details - Doctor Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Doctor Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="doctor-patients.html" class="active">Patient Overview</a></li>
+                <li><a href="doctor-appointments.html">Appointment Schedule</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <button class="btn-back" onclick="history.back()">← Back to Patients</button>
+                <h1>Patient Details</h1>
+            </header>
+
+            <!-- Patient Information -->
+            <section class="patient-detail-section">
+                <div class="patient-header">
+                    <div class="patient-profile">
+                        <img src="https://via.placeholder.com/120" alt="Patient Photo" class="patient-photo-large">
+                        <div class="patient-info">
+                            <h2 id="patient-name">John Doe</h2>
+                            <p class="patient-id">Patient ID: <span id="patient-id">P001</span></p>
+                            <div class="info-grid-inline">
+                                <span><strong>Age:</strong> <span id="patient-age">45</span></span>
+                                <span><strong>Gender:</strong> <span id="patient-gender">Male</span></span>
+                                <span><strong>Gait Type:</strong> <span id="gait-type">Circumduction Gait</span></span>
+                                <span><strong>Rehab Start:</strong> <span id="rehab-start">Jan 15, 2025</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Overview -->
+                <div class="progress-overview">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-cards">
+                        <div class="progress-card">
+                            <div class="progress-icon">📈</div>
+                            <div class="progress-info">
+                                <h4>Improvement Rate</h4>
+                                <p class="progress-value">+15%</p>
+                                <p class="progress-period">Last 30 days</p>
+                            </div>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">🎯</div>
+                            <div class="progress-info">
+                                <h4>Current Score</h4>
+                                <p class="progress-value">72/100</p>
+                                <p class="progress-period">Latest session</p>
+                            </div>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">📅</div>
+                            <div class="progress-info">
+                                <h4>Sessions Completed</h4>
+                                <p class="progress-value">24</p>
+                                <p class="progress-period">Since start</p>
+                            </div>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">⏱️</div>
+                            <div class="progress-info">
+                                <h4>Last Upload</h4>
+                                <p class="progress-value">Yesterday</p>
+                                <p class="progress-period">Dec 6, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Metrics -->
+                <div class="detailed-metrics">
+                    <h3>Gait Metrics Analysis</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card-detailed">
+                            <h4>Hip Abduction</h4>
+                            <div class="metric-trend">
+                                <span class="current-value">12.5°</span>
+                                <span class="trend-indicator positive">↑ 23%</span>
+                            </div>
+                            <div class="metric-history">
+                                <small>Previous: 10.2° | Target: 15°</small>
+                            </div>
+                        </div>
+
+                        <div class="metric-card-detailed">
+                            <h4>Foot Clearance</h4>
+                            <div class="metric-trend">
+                                <span class="current-value">8.2 cm</span>
+                                <span class="trend-indicator positive">↑ 22%</span>
+                            </div>
+                            <div class="metric-history">
+                                <small>Previous: 6.7 cm | Target: 10 cm</small>
+                            </div>
+                        </div>
+
+                        <div class="metric-card-detailed">
+                            <h4>Lateral Deviation</h4>
+                            <div class="metric-trend">
+                                <span class="current-value">15.3 cm</span>
+                                <span class="trend-indicator positive">↓ 17%</span>
+                            </div>
+                            <div class="metric-history">
+                                <small>Previous: 18.5 cm | Target: <12 cm</small>
+                            </div>
+                        </div>
+
+                        <div class="metric-card-detailed">
+                            <h4>Right Knee Angle</h4>
+                            <div class="metric-trend">
+                                <span class="current-value">145°</span>
+                                <span class="trend-indicator positive">↑ 4%</span>
+                            </div>
+                            <div class="metric-history">
+                                <small>Previous: 140° | Normal: 150-160°</small>
+                            </div>
+                        </div>
+
+                        <div class="metric-card-detailed">
+                            <h4>Left Knee Angle</h4>
+                            <div class="metric-trend">
+                                <span class="current-value">148°</span>
+                                <span class="trend-indicator positive">↑ 2%</span>
+                            </div>
+                            <div class="metric-history">
+                                <small>Previous: 145° | Normal: 150-160°</small>
+                            </div>
+                        </div>
+
+                        <div class="metric-card-detailed">
+                            <h4>Step Length</h4>
+                            <div class="metric-trend">
+                                <span class="current-value">52 cm</span>
+                                <span class="trend-indicator positive">↑ 8%</span>
+                            </div>
+                            <div class="metric-history">
+                                <small>Previous: 48 cm | Target: 60 cm</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container-large">
+                        <h3>Circumduction Score Progress</h3>
+                        <canvas id="circumductionChart"></canvas>
+                    </div>
+                    <div class="chart-row">
+                        <div class="chart-container">
+                            <h3>Lateral Deviation Trend</h3>
+                            <canvas id="lateralDeviationChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Step Length Progress</h3>
+                            <canvas id="stepLengthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical Notes -->
+                <div class="clinical-notes-section">
+                    <h3>Clinical Notes</h3>
+                    <div class="notes-container">
+                        <form id="addNoteForm">
+                            <textarea id="note-input" placeholder="Add a new clinical note..." rows="3"></textarea>
+                            <button type="submit" class="btn-primary">Add Note</button>
+                        </form>
+                        <div class="notes-list">
+                            <div class="note-item">
+                                <div class="note-header">
+                                    <span class="note-date">Dec 6, 2025</span>
+                                    <span class="note-author">Dr. Smith</span>
+                                </div>
+                                <p class="note-content">Patient showing significant improvement in lateral deviation.
+                                    Continue with current rehabilitation protocol.</p>
+                            </div>
+                            <div class="note-item">
+                                <div class="note-header">
+                                    <span class="note-date">Dec 1, 2025</span>
+                                    <span class="note-author">Dr. Smith</span>
+                                </div>
+                                <p class="note-content">Reviewed gait analysis. Recommend increasing session frequency
+                                    to 3x per week.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="doctor-patient-detail.js"></script>
+</body>
+
+</html>

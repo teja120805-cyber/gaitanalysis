@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Home - GAP</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Patient Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-home.html" class="active">Home</a></li>
+                <li><a href="patient-record.html">Record</a></li>
+                <li><a href="patient-appointment.html">Appointment Booking</a></li>
+                <li><a href="patient-peer-access.html">Peer Access</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="patient-name">John Doe</span>
+                </div>
+            </header>
+
+            <!-- Patient Information Section -->
+            <section class="patient-info-section">
+                <div class="patient-profile">
+                    <div class="profile-image">
+                        <img id="patient-photo" src="https://via.placeholder.com/150" alt="Patient Photo">
+                    </div>
+                    <div class="profile-details">
+                        <h2 id="patient-name-detail">John Doe</h2>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="label">Age:</span>
+                                <span id="patient-age">45 years</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Gender:</span>
+                                <span id="patient-gender">Male</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Rehab Start Date:</span>
+                                <span id="rehab-start">Jan 15, 2025</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Gait Type:</span>
+                                <span id="gait-type">Circumduction Gait</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gait Metrics Analytics -->
+            <section class="metrics-section">
+                <h2>Gait Metrics - Current vs Previous</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Hip Abduction</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value" id="hip-abd-current">12.5°</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change positive" id="hip-abd-change">+2.3°</div>
+                            <div class="previous">
+                                <span class="value" id="hip-abd-previous">10.2°</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Foot Clearance</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value" id="foot-clear-current">8.2 cm</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change positive" id="foot-clear-change">+1.5 cm</div>
+                            <div class="previous">
+                                <span class="value" id="foot-clear-previous">6.7 cm</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Lateral Deviation</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value" id="lat-dev-current">15.3 cm</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change negative" id="lat-dev-change">-3.2 cm</div>
+                            <div class="previous">
+                                <span class="value" id="lat-dev-previous">18.5 cm</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Right Knee Angle</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value" id="r-knee-current">145°</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change positive" id="r-knee-change">+5°</div>
+                            <div class="previous">
+                                <span class="value" id="r-knee-previous">140°</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Left Knee Angle</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value" id="l-knee-current">148°</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change positive" id="l-knee-change">+3°</div>
+                            <div class="previous">
+                                <span class="value" id="l-knee-previous">145°</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Step Length</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value" id="step-length-current">52 cm</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change positive" id="step-length-change">+4 cm</div>
+                            <div class="previous">
+                                <span class="value" id="step-length-previous">48 cm</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card highlight">
+                        <h3>Circumduction Score</h3>
+                        <div class="metric-comparison">
+                            <div class="current">
+                                <span class="value large" id="circ-score-current">72</span>
+                                <span class="label">Current</span>
+                            </div>
+                            <div class="change positive" id="circ-score-change">+8</div>
+                            <div class="previous">
+                                <span class="value" id="circ-score-previous">64</span>
+                                <span class="label">Previous</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3>Lateral Deviation Over Time</h3>
+                    <canvas id="lateralDeviationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Step Length Progress</h3>
+                    <canvas id="stepLengthChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="patient-home.js"></script>
+</body>
+
+</html>

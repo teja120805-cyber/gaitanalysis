@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer Access - GAP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Patient Portal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="patient-home.html">Home</a></li>
+                <li><a href="patient-record.html">Record</a></li>
+                <li><a href="patient-appointment.html">Appointment Booking</a></li>
+                <li><a href="patient-peer-access.html" class="active">Peer Access</a></li>
+                <li><a href="index.html" class="logout">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Peer Access Management</h1>
+            </header>
+
+            <section class="peer-access-section">
+                <div class="access-info">
+                    <h2>Grant Access to Your Records</h2>
+                    <p>Share your gait analysis records with family members, caregivers, or healthcare providers by
+                        adding their email address. They will receive a one-time password (OTP) to verify and gain
+                        access.</p>
+                </div>
+
+                <div class="add-peer-container">
+                    <h3>Add New Peer Access</h3>
+                    <form id="addPeerForm">
+                        <div class="form-group">
+                            <label for="peer-email">Email Address</label>
+                            <input type="email" id="peer-email" name="email" placeholder="Enter email address" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Send OTP</button>
+                    </form>
+
+                    <div id="otp-verification" class="otp-verification" style="display: none;">
+                        <h3>Verify OTP</h3>
+                        <p>An OTP has been sent to <span id="otp-email"></span></p>
+                        <div class="otp-input-container">
+                            <input type="text" id="otp-input" maxlength="6" placeholder="Enter 6-digit OTP">
+                            <button id="verify-otp-btn" class="btn-success">Verify OTP</button>
+                        </div>
+                        <button id="resend-otp-btn" class="btn-text">Resend OTP</button>
+                    </div>
+
+                    <div id="access-granted" class="success-message" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h3>Access Granted Successfully!</h3>
+                        <p>The peer can now log in using their email address.</p>
+                    </div>
+                </div>
+
+                <div class="authorized-peers">
+                    <h3>Authorized Peers</h3>
+                    <div id="peers-list" class="peers-list">
+                        <div class="peer-item">
+                            <div class="peer-info">
+                                <span class="peer-email">dr.smith@hospital.com</span>
+                                <span class="peer-role">Doctor</span>
+                            </div>
+                            <div class="peer-actions">
+                                <span class="peer-status active">Active</span>
+                                <button class="btn-revoke">Revoke Access</button>
+                            </div>
+                        </div>
+                        <div class="peer-item">
+                            <div class="peer-info">
+                                <span class="peer-email">caregiver@email.com</span>
+                                <span class="peer-role">Caregiver</span>
+                            </div>
+                            <div class="peer-actions">
+                                <span class="peer-status active">Active</span>
+                                <button class="btn-revoke">Revoke Access</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-note">
+                    <h4>🔒 Security Note</h4>
+                    <p>You can revoke access at any time. Peers will only have read-only access to your records and
+                        cannot make any changes.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="patient-peer-access.js"></script>
+</body>
+
+</html>
